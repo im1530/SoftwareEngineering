@@ -1,0 +1,14 @@
+cProfile top functions by self time
+text lengths: 300000 / 239693
+score: 0.8155
+
+~:0:<built-in method _collections._count_elements>: 0.776711s
+similarity.py:21:<genexpr>: 0.509920s
+~:0:<built-in method builtins.sum>: 0.281684s
+~:0:<method 'get' of 'dict' objects>: 0.232022s
+similarity.py:32:<genexpr>: 0.216498s
+similarity.py:37:<genexpr>: 0.093376s
+similarity.py:36:<genexpr>: 0.078725s
+similarity.py:60:similarity: 0.017364s
+similarity.py:47:similarity_details: 0.014512s
+similarity.py:24:cosine_similarity: 0.000162s

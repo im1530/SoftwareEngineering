@@ -1,0 +1,11 @@
+﻿Name                       Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------
+main.py                       30      0      2      0   100%
+papercheck\__init__.py         0      0      0      0   100%
+papercheck\errors.py           5      0      0      0   100%
+papercheck\reader.py          81      0     22      0   100%
+papercheck\similarity.py      42      0     16      0   100%
+papercheck\text.py             7      0      0      0   100%
+papercheck\writer.py          16      0      2      0   100%
+----------------------------------------------------------------------
+TOTAL                        181      0     42      0   100%
