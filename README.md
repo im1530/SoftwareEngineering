@@ -35,3 +35,9 @@
   - 冲刺计划：[team-project-3/sprint-plan.md](team-project-3/sprint-plan.md)
   - 冲刺总结：[team-project-3/README.md](team-project-3/README.md)
   - 冲刺版本：[v1.0.0](https://github.com/im1530/expense-audit-system/releases/tag/v1.0.0)
+
+- [第四次团队作业：Beta 冲刺](team-project-4/)
+  - 团队：智审报销（叶彦均-3123004502，一人团队）
+  - Beta 总结：[team-project-4/README.md](team-project-4/README.md)
+  - Beta 版本：[v1.1.0](https://github.com/im1530/expense-audit-system/releases/tag/v1.1.0)
+  - 新增审核证据包：[docs/EVIDENCE_PACK.md](https://github.com/im1530/expense-audit-system/blob/master/docs/EVIDENCE_PACK.md)

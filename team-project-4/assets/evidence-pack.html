@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>审核证据包</title><style>
+    :root { --navy: #0e2a47; --teal: #30b6a4; --blue: #409eff; --line: #e6edf4; --text: #1d3c55; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eef2f7; color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .banner { background: var(--navy); color: #fff; padding: 22px 44px; display: flex; align-items: center; justify-content: space-between; }
+    .banner .left { display: flex; align-items: center; gap: 14px; }
+    .mark { width: 42px; height: 42px; border-radius: 12px; background: var(--teal); color: var(--navy); display: grid; place-items: center; font-size: 25px; font-weight: 900; }
+    .banner strong { display: block; font-size: 21px; letter-spacing: 1px; }
+    .banner small { display: block; color: #a8c8d8; font-size: 11px; letter-spacing: 1.4px; margin-top: 2px; }
+    .badge { display: inline-block; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 7px 13px; font-size: 12px; color: #d8eef8; background: rgba(255,255,255,.08); }
+    main { max-width: 1120px; margin: 28px auto 50px; background: #fff; border-radius: 16px; box-shadow: 0 18px 50px rgba(14,42,71,.12); padding: 38px 48px 46px; }
+    .demo-note { background: #eaf4fb; border-left: 4px solid var(--blue); color: #34546c; padding: 11px 15px; border-radius: 8px; font-size: 13px; margin-bottom: 22px; }
+    h1 { color: var(--navy); font-size: 28px; margin: 0 0 20px; padding-bottom: 14px; border-bottom: 2px solid var(--line); }
+    h2 { color: var(--navy); font-size: 20px; margin: 28px 0 12px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+    h3 { color: #28516f; font-size: 16px; margin: 20px 0 8px; }
+    p { font-size: 13.5px; line-height: 1.75; margin: 8px 0; }
+    ul { font-size: 13.5px; line-height: 1.8; margin: 8px 0 14px; padding-left: 22px; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 5px; color: #1f4a66; font-size: 12px; }
+    pre { background: #0e2a47; color: #d9edf7; padding: 18px 20px; border-radius: 10px; overflow: auto; font-size: 12px; line-height: 1.65; }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 12px; }
+    th { background: #eaf4fb; color: #28516f; text-align: left; padding: 10px 12px; border: 1px solid #dbe8f2; }
+    td { padding: 10px 12px; border: 1px solid #e2ebf3; vertical-align: top; line-height: 1.6; }
+    tbody tr:nth-child(even) { background: #f9fbfd; }
+    .footer { color: #7b90a3; font-size: 11px; text-align: center; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 24px; }
+    .stat { border: 1px solid #dbe8f2; border-radius: 11px; padding: 16px; background: #f7fbfe; }
+    .stat b { display: block; color: var(--navy); font-size: 27px; }
+    .stat span { color: #657f92; font-size: 12px; }
+    .terminal-title { color: var(--navy); font-weight: 700; margin: 22px 0 8px; font-size: 14px; }
+    .note { color: #6b8194; font-size: 12px; margin: 8px 0; }
+</style></head>
+<body>
+<div class="banner">
+  <div class="left"><div class="mark">✓</div><div><strong>智审报销</strong><small>EXPENSE AUDIT · BETA</small></div></div>
+  <div class="badge">Beta 冲刺 · 审核证据包</div>
+</div>
+
+<main>
+  <div class="demo-note"><b>演示数据：</b>单据 EXP2026102915273515EB9B，来自本地演示库；截图用于展示 Beta 冲刺新增的「审核证据包」功能，不含真实个人敏感信息。</div>
+  <h1>智审报销审核证据包</h1>
+<ul><li>单据号：EXP2026102915273515EB9B</li><li>标题：9月广州出差差旅费报销</li><li>导出时间：2026-12-20 18:51:36.351566+08:00</li><li>导出人：系统管理员</li><li>证据包版本：1.0</li></ul>
+<h2>1. 单据摘要</h2>
+<table><thead><tr>
+<th>项目</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td>提交人</td>
+<td>张三（testuser）</td>
+</tr>
+<tr>
+<td>部门</td>
+<td>研发部</td>
+</tr>
+<tr>
+<td>角色</td>
+<td>employee</td>
+</tr>
+<tr>
+<td>当前状态</td>
+<td>paid</td>
+</tr>
+<tr>
+<td>审批流</td>
+<td>经理→财务</td>
+</tr>
+<tr>
+<td>总金额</td>
+<td>2140.50</td>
+</tr>
+<tr>
+<td>风险等级/分数</td>
+<td>mid / 55.00</td>
+</tr>
+<tr>
+<td>风险来源</td>
+<td>ai</td>
+</tr>
+<tr>
+<td>当前审批层级</td>
+<td>2</td>
+</tr>
+<tr>
+<td>提交时间</td>
+<td>2026-10-29 15:29:18</td>
+</tr>
+<tr>
+<td>审批通过时间</td>
+<td>2026-11-15 18:32:20</td>
+</tr>
+<tr>
+<td>登记时间</td>
+<td>-</td>
+</tr>
+<tr>
+<td>确认领取时间</td>
+<td>2026-11-15 18:32:21</td>
+</tr>
+</tbody></table>
+<h3>AI 结论摘要</h3>
+<p>两笔费用均无发票且未填写无发票原因，商务酒店住宿未按制度注明入住原因，需人工重点核对。</p>
+<h2>2. 费用明细</h2>
+<table><thead><tr>
+<th>类别</th>
+<th>说明</th>
+<th>金额</th>
+<th>发生日期</th>
+<th>发票号</th>
+<th>无票说明</th>
+</tr></thead><tbody>
+<tr>
+<td>高铁/动车票</td>
+<td>深圳北-广州南往返高铁二等座</td>
+<td>860.50</td>
+<td>2026-09-15</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>商务酒店</td>
+<td>广州天河区商务酒店住宿2晚</td>
+<td>1280.00</td>
+<td>2026-09-15</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody></table>
+<h2>3. 规则命中</h2>
+<p>未命中规则。</p>
+<h2>4. AI 预审结论</h2>
+<ul><li>状态：success</li><li>风险等级：mid（55.00）</li><li>建议决策：manual_review；存在 2 条风险提示，需人工复核</li><li>是否规则兜底：否</li><li>模型/版本：deepseek-flash / Prompt risk_review_v3_policy / 制度 v1.1</li></ul>
+<h3>风险点</h3>
+<table><thead><tr>
+<th>类型</th>
+<th>级别</th>
+<th>说明</th>
+<th>证据</th>
+<th>建议</th>
+<th>条款</th>
+</tr></thead><tbody>
+<tr>
+<td>invoice</td>
+<td>mid</td>
+<td>两笔报销明细均标记无发票，且未填写无发票原因，凭证链不完整</td>
+<td>高铁票860.50元、商务酒店1280.00元，has_invoice均为false，no_invoice_reason均为空</td>
+<td>要求报销人补充发票或书面说明无票原因，并核实支付记录与行程单</td>
+<td>-</td>
+</tr>
+<tr>
+<td>policy</td>
+<td>mid</td>
+<td>入住商务酒店未在费用说明中注明原因</td>
+<td>明细24描述仅为“广州天河区商务酒店住宿2晚”，未说明会议、客户指定或一线城市差旅等入住商务酒店的原因</td>
+<td>要求补充商务酒店入住原因说明，否则按快捷酒店标准复核</td>
+<td>3.4</td>
+</tr>
+</tbody></table>
+<h3>制度引用</h3>
+<table><thead><tr>
+<th>条款</th>
+<th>制度</th>
+<th>章节</th>
+<th>原文摘录</th>
+</tr></thead><tbody>
+<tr>
+<td>3.4</td>
+<td>费用报销管理制度</td>
+<td>3 费用类别与标准</td>
+<td>因会议、客户指定或一线城市差旅确需入住商务酒店的，应在费用说明中注明原因。</td>
+</tr>
+</tbody></table>
+<h2>5. 工作流轨迹</h2>
+<ul><li>运行：#3；状态：success；模型：deepseek-flash；Prompt：risk_review_v3_policy；制度：v1.1</li><li>决策：manual_review；token：入 0 / 出 0；费用：0.000000</li></ul>
+<table><thead><tr>
+<th>节点</th>
+<th>尝试</th>
+<th>状态</th>
+<th>耗时(ms)</th>
+<th>输入token</th>
+<th>输出token</th>
+<th>错误</th>
+</tr></thead><tbody>
+<tr>
+<td>load_context</td>
+<td>1</td>
+<td>success</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>-</td>
+</tr>
+<tr>
+<td>rule</td>
+<td>1</td>
+<td>success</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>-</td>
+</tr>
+<tr>
+<td>rag</td>
+<td>1</td>
+<td>success</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>-</td>
+</tr>
+<tr>
+<td>risk</td>
+<td>1</td>
+<td>success</td>
+<td>2014</td>
+<td>0</td>
+<td>0</td>
+<td>-</td>
+</tr>
+<tr>
+<td>decision</td>
+<td>1</td>
+<td>success</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>-</td>
+</tr>
+</tbody></table>
+<h2>6. ReAct 补充核查</h2>
+<p>尚无 ReAct 核查记录。</p>
+<h2>7. 审批记录</h2>
+<table><thead><tr>
+<th>层级</th>
+<th>状态</th>
+<th>审批人</th>
+<th>角色</th>
+<th>意见</th>
+<th>处理时间</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>rejected</td>
+<td>李经理</td>
+<td>manager</td>
+<td>票据不齐全，请补充后重新提交</td>
+<td>2026-10-29 15:28:48</td>
+</tr>
+<tr>
+<td>1</td>
+<td>approved</td>
+<td>李经理</td>
+<td>manager</td>
+<td>生产冒烟：经理通过（测试数据）</td>
+<td>2026-11-15 18:32:20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>approved</td>
+<td>王芳</td>
+<td>finance</td>
+<td>生产冒烟：财务通过（测试数据）</td>
+<td>2026-11-15 18:32:20</td>
+</tr>
+</tbody></table>
+<h2>8. 结算流水</h2>
+<p>暂无结算流水。</p>
+<h2>9. 凭证识别结论</h2>
+<p>暂无凭证识别结论。</p>
+<h2>10. 导出边界</h2>
+<ul><li>本证据包由系统按当前数据库记录自动生成，不是财务报销的法定原始凭证。</li><li>AI 预审只提供风险建议；最终审批/付款仍由人工完成。</li><li>制度引用必须经过本轮检索与原文校验；规则命中按提交时快照导出。</li><li>按数据最小化原则，不包含模型 raw_response、票据原图、手机号/邮箱等敏感字段。</li><li>金额、审批、结算记录以数据库为准；如发现不一致，应以原始凭证和财务复核为准。</li></ul>
+  <div class="footer">智审报销 · Beta 冲刺新增 · 审核证据包（由系统只读汇总生成）</div>
+</main>
+</body></html>
