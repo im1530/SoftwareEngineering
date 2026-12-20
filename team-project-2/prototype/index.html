@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智审报销 · 高保真原型</title>
+  <style>
+    :root {
+      --navy: #0e2a47;
+      --navy-2: #173f63;
+      --blue: #409eff;
+      --teal: #30b6a4;
+      --text: #1d3c55;
+      --muted: #6b8194;
+      --line: #e6edf4;
+      --bg: #f5f7fa;
+      --white: #fff;
+      --orange: #c47a1a;
+      --green: #1f8f5f;
+      --red: #d9534f;
+      --gray: #7a8a99;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+    .shell { display: flex; min-height: 100vh; }
+    .sidebar { width: 242px; height: 100vh; position: sticky; top: 0; background: var(--navy); color: #fff; display: flex; flex-direction: column; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 22px 20px 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .mark { width: 44px; height: 44px; border-radius: 13px; background: var(--teal); color: var(--navy); display: grid; place-items: center; font-size: 26px; font-weight: 900; }
+    .brand strong { display: block; font-size: 20px; letter-spacing: 1px; }
+    .brand span { display: block; color: #9fc7d6; font-size: 10px; letter-spacing: 1.5px; margin-top: 2px; }
+    nav { padding: 14px 10px; overflow-y: auto; flex: 1; }
+    .nav-group { color: #80a0b6; font-size: 11px; letter-spacing: 1px; padding: 14px 12px 7px; }
+    .nav-item { width: 100%; border: 0; background: transparent; color: #d7e4ef; text-align: left; padding: 10px 14px; margin: 2px 0; border-radius: 9px; cursor: pointer; font-size: 14px; }
+    .nav-item:hover { background: rgba(255,255,255,.08); }
+    .nav-item.active { background: var(--navy-2); color: #fff; box-shadow: inset 3px 0 0 var(--teal); }
+    .sidebar-foot { padding: 16px 20px 20px; color: #83a1b5; font-size: 11px; line-height: 1.7; border-top: 1px solid rgba(255,255,255,.1); }
+    .main { flex: 1; min-width: 0; }
+    .topbar { height: 72px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; }
+    .topbar h1 { margin: 0; font-size: 20px; color: var(--navy); }
+    .topbar p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .who { color: var(--muted); font-size: 13px; }
+    .content { padding: 24px 28px 48px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hint { background: #eaf4fb; border-left: 4px solid var(--blue); padding: 12px 16px; border-radius: 8px; color: #34546c; font-size: 13px; line-height: 1.7; margin: 0 0 16px; }
+    .hint b { color: var(--navy); }
+    .shot { background: #fff; border-radius: 14px; padding: 10px; box-shadow: 0 8px 26px rgba(14,42,71,.08); }
+    .shot img { width: 100%; height: auto; display: block; border-radius: 10px; }
+    .shot-note { color: var(--muted); font-size: 12px; padding: 10px 8px 2px; }
+    .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 8px 26px rgba(14,42,71,.06); }
+    .card h2 { margin: 0 0 4px; font-size: 17px; color: var(--navy); }
+    .card p { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+    .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .input, .select { border: 1px solid #d8e2ec; border-radius: 8px; background: #fff; padding: 9px 12px; color: var(--text); font-size: 13px; outline: none; }
+    .input:focus, .select:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(64,158,255,.12); }
+    .btn { border: 0; border-radius: 8px; background: var(--blue); color: #fff; padding: 9px 15px; cursor: pointer; font-size: 13px; }
+    .btn:hover { filter: brightness(.96); }
+    .btn.plain { background: #fff; color: var(--text); border: 1px solid #d8e2ec; }
+    .btn.danger { background: #fff; color: var(--red); border: 1px solid #f1c7c5; }
+    .btn.small { padding: 5px 10px; font-size: 12px; }
+    .table-wrap { overflow-x: auto; }
+    .table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    .table th { background: #f5f8fc; color: #5c7386; font-size: 12px; font-weight: 600; text-align: left; padding: 11px 13px; }
+    .table td { border-top: 1px solid #edf2f7; padding: 11px 13px; font-size: 13px; color: var(--text); }
+    .table tr:hover td { background: #fafcff; }
+    .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; line-height: 1.5; }
+    .tag.blue { background: #e8f3ff; color: #2f6fa8; }
+    .tag.green { background: #e8f7ef; color: var(--green); }
+    .tag.orange { background: #fff3e2; color: var(--orange); }
+    .tag.red { background: #fdeeee; color: var(--red); }
+    .tag.gray { background: #eef2f6; color: var(--gray); }
+    .tag.purple { background: #f0eafb; color: #6a4b9e; }
+    .status-pending { color: var(--orange); font-weight: 600; }
+    .status-approved { color: var(--green); font-weight: 600; }
+    .status-draft { color: var(--gray); font-weight: 600; }
+    .status-rejected { color: var(--red); font-weight: 600; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+    .field label { display: block; font-size: 12px; color: #5c7386; margin-bottom: 6px; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid #d8e2ec; border-radius: 8px; padding: 9px 11px; font-size: 13px; color: var(--text); background: #fff; }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .wide { grid-column: 1 / -1; }
+    .actions { margin-top: 18px; display: flex; gap: 10px; }
+    .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+    .tab { border: 0; background: transparent; padding: 10px 15px; color: var(--muted); cursor: pointer; font-size: 13px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+    .modal { position: fixed; inset: 0; background: rgba(14,42,71,.35); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+    .modal.open { display: flex; }
+    .modal-box { width: min(520px, 100%); background: #fff; border-radius: 14px; box-shadow: 0 20px 60px rgba(14,42,71,.25); padding: 22px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .modal-head h3 { margin: 0; color: var(--navy); font-size: 17px; }
+    .close { border: 0; background: transparent; font-size: 22px; color: var(--muted); cursor: pointer; line-height: 1; }
+    .modal-note { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 8px 0 14px; }
+    .modal .field { margin-bottom: 12px; }
+    .toast { position: fixed; right: 24px; bottom: 24px; background: var(--navy); color: #fff; padding: 11px 16px; border-radius: 9px; font-size: 13px; opacity: 0; transform: translateY(10px); transition: .2s; z-index: 30; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .badge { display: inline-block; border-radius: 999px; background: #eef7f5; color: #1f7a70; padding: 4px 10px; font-size: 11px; margin-left: 8px; vertical-align: 2px; }
+    .login-shot { max-width: 1120px; margin: 0 auto; }
+    @media (max-width: 900px) {
+      .sidebar { width: 205px; }
+      .content { padding: 18px; }
+      .topbar { padding: 0 18px; }
+      .who { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">✓</div>
+      <div><strong>智审报销</strong><span>EXPENSE AUDIT</span></div>
+    </div>
+    <nav>
+      <div class="nav-group">前台应用</div>
+      <button class="nav-item" data-page="login">登录</button>
+      <button class="nav-item" data-page="dashboard">工作台</button>
+      <button class="nav-item" data-page="expense-list">我的报销</button>
+      <button class="nav-item" data-page="expense-submit">新建报销</button>
+      <button class="nav-item" data-page="expense-detail">报销详情</button>
+      <button class="nav-item" data-page="approval-center">审批中心</button>
+      <button class="nav-item" data-page="trace">AI 轨迹</button>
+      <button class="nav-item" data-page="reports">统计报表</button>
+      <button class="nav-item" data-page="settlement">结算</button>
+      <div class="nav-group">后台管理</div>
+      <button class="nav-item" data-page="admin-users">用户管理</button>
+      <button class="nav-item" data-page="admin-departments">部门管理</button>
+      <button class="nav-item" data-page="admin-rules">规则管理</button>
+      <button class="nav-item" data-page="admin-flows">审批流管理</button>
+    </nav>
+    <div class="sidebar-foot">高保真原型 v1.0<br>已完成 Vue 前端 + 静态管理端<br>无 Modao / Axure 账号，采用替代方案</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><h1 id="page-title">工作台</h1><p id="page-sub">智审报销 · AI Agent 财务报销审核系统</p></div>
+      <div class="who">一人团队 · 叶彦均 3123004502</div>
+    </header>
+    <div class="content">
+
+      <section class="page" id="page-login">
+        <div class="hint"><b>原型说明：</b>登录页来自已完成 Vue 前端；真实系统使用 OAuth2 表单登录、JWT、首次登录强制改密、AI 数据授权。演示账号：admin / Admin@123456；演示用户需先执行 seed 脚本。</div>
+        <div class="shot login-shot"><img src="https://raw.githubusercontent.com/im1530/SoftwareEngineering/main/team-project-2/assets/prototype/login.png" alt="登录页"></div>
+        <div class="shot-note">前台应用高保真页面（登录）。</div>
+      </section>
+
+      <section class="page" id="page-dashboard">
+        <div class="hint"><b>原型说明：</b>工作台展示待办、最近报销单、AI 授权入口；这是登录后默认页面。当前截图来自已完成 Vue 前端。</div>
+        <div class="shot"><img src="https://raw.githubusercontent.com/im1530/SoftwareEngineering/main/team-project-2/assets/prototype/dashboard.png" alt="工作台"></div>
+        <div class="shot-note">前台应用高保真页面（工作台）。</div>
+      </section>
+
+      <section class="page" id="page-expense-list">
+        <div class="hint"><b>原型说明：</b>“我的报销”支持按状态/关键字筛选、分页、查看、提交、撤回、撤销和新建。<br><b>业务规则：</b>草稿可编辑；提交后进入审批；撤回仅对未审批/处理中的单据开放；金额由明细 DB SUM 重算。</div>
+        <div class="card">
+          <h2>我的报销</h2>
+          <p>员工视角的单据列表；页面底部演示分页。</p>
+          <div class="toolbar">
+            <input class="input" id="expense-keyword" placeholder="搜索标题/单号" oninput="filterExpenses()">
+            <select class="select" id="expense-status" onchange="filterExpenses()">
+              <option value="">全部状态</option>
+              <option value="pending">待审批</option>
+              <option value="draft">草稿</option>
+              <option value="approved">已通过</option>
+            </select>
+            <button class="btn plain" onclick="toast('原型：查询请求 /api/v1/expense?status=...')">查询</button>
+            <button class="btn" onclick="showPage('expense-submit')">新建报销</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="expense-table">
+              <thead><tr><th>单号</th><th>标题</th><th>金额</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr data-status="pending"><td>EXP2026102915273515EB9B</td><td>9月广州出差差旅费报销</td><td>2140.50</td><td><span class="status-pending">待审批</span></td><td><button class="btn small plain" onclick="showPage('expense-detail')">查看</button></td></tr>
+                <tr data-status="draft"><td>EXP202610292038477A6432</td><td>明细功能测试单</td><td>100.00</td><td><span class="status-draft">草稿</span></td><td><button class="btn small plain" onclick="showPage('expense-detail')">查看</button></td></tr>
+                <tr data-status="draft"><td>EXP20261029204506F531DC</td><td>明细功能测试单</td><td>600.00</td><td><span class="status-draft">草稿</span></td><td><button class="btn small plain" onclick="showPage('expense-detail')">查看</button></td></tr>
+                <tr data-status="draft"><td>EXP202611021735025CEB95</td><td>10月差旅费用报销</td><td>1225.50</td><td><span class="status-draft">草稿</span></td><td><button class="btn small plain" onclick="showPage('expense-detail')">查看</button></td></tr>
+                <tr data-status="pending"><td>EXP20261108120000A1B2</td><td>客户招待餐报销</td><td>1200.00</td><td><span class="status-pending">待审批</span></td><td><button class="btn small plain" onclick="showPage('expense-detail')">查看</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-expense-submit">
+        <div class="hint"><b>原型说明：</b>新建报销支持一条或多条明细、附件上传、规则预检；“保存草稿”和“提交”是两个动作。<br><b>规则：</b>提交前重算金额；附件通过文件头嗅探和大小限制；AI 影像识别需要单独授权。</div>
+        <div class="card">
+          <h2>新建报销</h2>
+          <p>演示表单：字段和规则与已完成项目保持一致。</p>
+          <div class="form-grid">
+            <div class="field wide"><label>标题</label><input value="客户招待餐报销" placeholder="请输入标题"></div>
+            <div class="field"><label>费用类别</label><select><option>业务招待餐</option><option>员工工作餐</option><option>高铁/动车票</option></select></div>
+            <div class="field"><label>发生日期</label><input type="date" value="2026-11-08"></div>
+            <div class="field"><label>金额</label><input value="1200.00"></div>
+            <div class="field"><label>发票号</label><input value="FP20261108001"></div>
+            <div class="field wide"><label>费用说明</label><textarea>客户业务招待餐，附电子发票</textarea></div>
+            <div class="field wide"><label>附件</label><input type="file" value=""></div>
+          </div>
+          <div class="actions">
+            <button class="btn plain" onclick="toast('原型：POST /api/v1/expense（保存草稿）')">保存草稿</button>
+            <button class="btn" onclick="toast('原型：校验通过后提交，触发规则检查与 AI 预审')">提交报销</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-expense-detail">
+        <div class="hint"><b>原型说明：</b>报销详情集中展示明细、发票、AI 结论、审批轨迹、支付/结算；截图来自已完成 Vue 前端。<br><b>关键规则：</b>AI 只给建议，规则命中不能被模型降级；最终通过/驳回由审批人决定。</div>
+        <div class="shot"><img src="https://raw.githubusercontent.com/im1530/SoftwareEngineering/main/team-project-2/assets/prototype/detail.png" alt="报销详情"></div>
+        <div class="shot-note">前台应用高保真页面（报销详情）。</div>
+      </section>
+
+      <section class="page" id="page-approval-center">
+        <div class="hint"><b>原型说明：</b>审批中心分“待办/已办”，支持通过、驳回、查看 AI 结论与审批轨迹。<br><b>规则：</b>只有对应角色可见审批中心；驳回必须填写意见；审批人与提交人受同一单据/额度和流程约束。</div>
+        <div class="card">
+          <h2>审批中心</h2>
+          <p>李经理视角的审批待办与已办。</p>
+          <div class="tabs">
+            <button class="tab active" onclick="showApprovalTab('todo', this)">待办 (1)</button>
+            <button class="tab" onclick="showApprovalTab('done', this)">已办 (2)</button>
+          </div>
+          <div class="table-wrap" id="approval-todo">
+            <table class="table">
+              <thead><tr><th>单号</th><th>标题</th><th>提交人</th><th>金额</th><th>风险</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td>EXP20261108120000A1B2</td><td>客户招待餐报销</td><td>张三</td><td>1200.00</td><td><span class="tag red">high</span></td><td><button class="btn small" onclick="toast('原型：通过 / 驳回需填写意见')">审批</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap" id="approval-done" style="display:none">
+            <table class="table">
+              <thead><tr><th>单号</th><th>标题</th><th>提交人</th><th>金额</th><th>结论</th><th>时间</th></tr></thead>
+              <tbody>
+                <tr><td>EXP2026102915273515EB9B</td><td>9月广州出差差旅费报销</td><td>张三</td><td>2140.50</td><td><span class="tag red">已驳回</span></td><td>2026-10-29 15:28</td></tr>
+                <tr><td>EXP2026102817494837D05F</td><td>审批轨迹测试-深圳出差报销</td><td>张三</td><td>500.00</td><td><span class="tag green">已通过</span></td><td>2026-10-28 18:19</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-trace">
+        <div class="hint"><b>原型说明：</b>AI 轨迹页展示工作流节点、耗时、token、制度引用和凭证结论；截图来自已完成 Vue 前端。<br><b>关键规则：</b>引用必须是本轮检索到的条款原文连续片段；失败/超时会显示降级标记与原因。</div>
+        <div class="shot"><img src="https://raw.githubusercontent.com/im1530/SoftwareEngineering/main/team-project-2/assets/prototype/trace.png" alt="AI 工作流轨迹"></div>
+        <div class="shot-note">前台应用高保真页面（AI 工作流轨迹）。</div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="hint"><b>原型说明：</b>统计报表按总览/按月/按部门/按类别展示，支持导出 xlsx；仅 finance/boss/admin 可见。<br><b>规则：</b>金额为 Decimal 字符串，报表日期按 submitted_at，草稿不混入月报。</div>
+        <div class="shot"><img src="https://raw.githubusercontent.com/im1530/SoftwareEngineering/main/team-project-2/assets/prototype/reports.png" alt="统计报表"></div>
+        <div class="shot-note">前台应用高保真页面（统计报表）。</div>
+      </section>
+
+      <section class="page" id="page-settlement">
+        <div class="hint"><b>原型说明：</b>两阶段结算：财务登记 → 提交人确认领取；站内通知。<br><b>规则：</b>财务登记后状态为“待领取/待确认”，提交人确认后完成；操作人与单据状态受权限与幂等约束。</div>
+        <div class="shot"><img src="https://raw.githubusercontent.com/im1530/SoftwareEngineering/main/team-project-2/assets/prototype/settlement.png" alt="报销结算"></div>
+        <div class="shot-note">前台应用高保真页面（两阶段结算）。</div>
+      </section>
+
+      <section class="page" id="page-admin-users">
+        <div class="hint"><b>原型说明：</b>后台管理端为静态交互原型；管理端真实系统只对 admin 开放。支持筛选、建号、改角色/部门、重置密码、启停。<br><b>规则：</b>首个管理员保护、停用前检查待办、初始密码首登强制改密。</div>
+        <div class="card">
+          <h2>用户管理 <span class="badge">静态管理端原型</span></h2>
+          <p>管理员视角；筛选与新建按钮为原型交互。</p>
+          <div class="toolbar">
+            <input class="input" id="user-keyword" placeholder="用户名 / 姓名 / 手机号" oninput="filterUsers()">
+            <select class="select" id="user-role" onchange="filterUsers()">
+              <option value="">全部角色</option>
+              <option value="employee">员工</option>
+              <option value="manager">部门经理</option>
+              <option value="finance">财务</option>
+              <option value="boss">老板</option>
+              <option value="admin">管理员</option>
+            </select>
+            <button class="btn plain" onclick="filterUsers()">查询</button>
+            <button class="btn" onclick="openModal('新建用户', '真实系统：POST /api/v1/admin/users；用户名/邮箱唯一；初始密码强制首登改密。')">新建用户</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="user-table">
+              <thead><tr><th>用户名</th><th>姓名</th><th>角色</th><th>部门</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr data-role="employee" data-key="zhangsan 张三 13800000001"><td>testuser</td><td>张三</td><td><span class="tag blue">员工</span></td><td>研发部</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑用户', '真实系统支持修改角色/部门、重置密码、启停；不能删除最后一个管理员。')">编辑</button></td></tr>
+                <tr data-role="manager" data-key="manager1 李经理 13800000002"><td>manager1</td><td>李经理</td><td><span class="tag purple">部门经理</span></td><td>研发部</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑用户', '真实系统支持修改角色/部门、重置密码、启停。')">编辑</button></td></tr>
+                <tr data-role="finance" data-key="fin1 王芳 13800000003"><td>fin1</td><td>王芳</td><td><span class="tag green">财务</span></td><td>财务部</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑用户', '真实系统支持修改角色/部门、重置密码、启停。')">编辑</button></td></tr>
+                <tr data-role="manager" data-key="manager2 陈强 13800000005"><td>manager2</td><td>陈强</td><td><span class="tag purple">部门经理</span></td><td>产品部</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑用户', '真实系统支持修改角色/部门、重置密码、启停。')">编辑</button></td></tr>
+                <tr data-role="employee" data-key="emp_p2 周敏 13800000006"><td>emp_p2</td><td>周敏</td><td><span class="tag blue">员工</span></td><td>产品部</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑用户', '真实系统支持修改角色/部门、重置密码、启停。')">编辑</button></td></tr>
+                <tr data-role="boss" data-key="boss1 赵总 13800000007"><td>boss1</td><td>赵总</td><td><span class="tag orange">老板</span></td><td>总经办</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑用户', '真实系统支持修改角色/部门、重置密码、启停。')">编辑</button></td></tr>
+                <tr data-role="finance" data-key="fin2 孙丽 13800000008"><td>fin2</td><td>孙丽</td><td><span class="tag green">财务</span></td><td>财务部</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑用户', '真实系统支持修改角色/部门、重置密码、启停。')">编辑</button></td></tr>
+                <tr data-role="admin" data-key="admin 系统管理员 13800000000"><td>admin</td><td>系统管理员</td><td><span class="tag red">管理员</span></td><td>应用开发部</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑用户', '真实系统支持修改角色/部门、重置密码、启停。')">编辑</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-admin-departments">
+        <div class="hint"><b>原型说明：</b>部门管理支持建改、启停、设置负责人；负责人从 manager 角色里选。<br><b>规则：</b>保留部门/有审批待办或引用时受保护；停用部门前需要处理关联用户。</div>
+        <div class="card">
+          <h2>部门管理 <span class="badge">静态管理端原型</span></h2>
+          <p>管理员视角；部门 C R U D 原型。</p>
+          <div class="toolbar">
+            <input class="input" placeholder="部门名称" value="">
+            <button class="btn plain" onclick="toast('原型：查询部门列表')">查询</button>
+            <button class="btn" onclick="openModal('新建部门', '真实系统：POST /api/v1/admin/departments；名称唯一；负责人从 manager 角色选择。')">新建部门</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>部门名称</th><th>说明</th><th>负责人</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td>研发部</td><td>技术研发部门</td><td>李经理</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑部门', '真实系统支持修改名称、说明、负责人、启停；停用前校验关联用户。')">编辑</button></td></tr>
+                <tr><td>产品部</td><td>产品设计部门</td><td>陈强</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑部门', '真实系统支持修改名称、说明、负责人、启停。')">编辑</button></td></tr>
+                <tr><td>应用开发部</td><td>应用系统开发与维护</td><td>—</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑部门', '真实系统支持修改名称、说明、负责人、启停。')">编辑</button></td></tr>
+                <tr><td>财务部</td><td>财务核算与报销审核</td><td>—</td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑部门', '真实系统支持修改名称、说明、负责人、启停。')">编辑</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-admin-rules">
+        <div class="hint"><b>原型说明：</b>规则管理支持规则 CRUD、JSON 配置校验、启停；金额类规则区间不能重叠。<br><b>规则：</b>规则 block 是确定性结论；模型不得降级；规则命中会留存快照。</div>
+        <div class="card">
+          <h2>规则管理 <span class="badge">静态管理端原型</span></h2>
+          <p>管理员视角；展示金额类与检查类规则。</p>
+          <div class="toolbar">
+            <input class="input" placeholder="规则名称" value="">
+            <select class="select"><option>全部类型</option><option>金额类</option><option>检查类</option></select>
+            <button class="btn plain" onclick="toast('原型：查询规则列表')">查询</button>
+            <button class="btn" onclick="openModal('新建规则', '真实系统：POST /api/v1/admin/rules；类型/动作/风险级别需在枚举内；JSON 配置校验；金额区间不得重叠。')">新建规则</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>规则名称</th><th>类型</th><th>动作</th><th>风险级别</th><th>条件</th><th>状态</th></tr></thead>
+              <tbody>
+                <tr><td>员工小额-经理</td><td>amount</td><td>assign_chain</td><td>—</td><td>employee/admin 且金额 &lt; 1000</td><td><span class="tag green">启用</span></td></tr>
+                <tr><td>员工中额-经理→财务</td><td>amount</td><td>assign_chain</td><td>—</td><td>1000 ≤ 金额 &lt; 20000</td><td><span class="tag green">启用</span></td></tr>
+                <tr><td>员工大额-经理→财务→老板</td><td>amount</td><td>assign_chain</td><td>—</td><td>金额 ≥ 20000</td><td><span class="tag green">启用</span></td></tr>
+                <tr><td>类别单次限额提醒</td><td>check_category_limit</td><td>check</td><td>warn</td><td>单条明细超过小类限额</td><td><span class="tag green">启用</span></td></tr>
+                <tr><td>发票缺失提醒</td><td>check_invoice_missing</td><td>check</td><td>warn</td><td>未上传发票且未填写无票说明</td><td><span class="tag green">启用</span></td></tr>
+                <tr><td>重复报销提醒</td><td>check_duplicate</td><td>check</td><td>warn</td><td>同人、同日期、同类别、同金额，60 天内</td><td><span class="tag green">启用</span></td></tr>
+                <tr><td>跨期报销提醒</td><td>check_period_late</td><td>check</td><td>warn</td><td>费用日期距提交超过 60 天</td><td><span class="tag green">启用</span></td></tr>
+                <tr><td>弱凭证金额提醒</td><td>check_evidence_strength</td><td>check</td><td>review</td><td>弱凭证金额超过阈值</td><td><span class="tag green">启用</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-admin-flows">
+        <div class="hint"><b>原型说明：</b>审批流管理支持多级角色编排（manager / finance / finance_other / boss）、默认流、启停。<br><b>规则：</b>层级连续、角色白名单、默认流唯一；被金额规则引用或被单据使用时不能删除。</div>
+        <div class="card">
+          <h2>审批流管理 <span class="badge">静态管理端原型</span></h2>
+          <p>管理员视角；展示流程与层级。</p>
+          <div class="toolbar">
+            <input class="input" placeholder="流程名称" value="">
+            <button class="btn plain" onclick="toast('原型：查询审批流列表')">查询</button>
+            <button class="btn" onclick="openModal('新建审批流', '真实系统：POST /api/v1/admin/flows；levels 为 JSON 数组；层级连续；角色白名单；默认流唯一。')">新建审批流</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>流程名称</th><th>审批层级</th><th>说明</th><th>默认</th><th>状态</th><th>操作</th></tr></thead>
+              <tbody>
+                <tr><td>员工小额-经理</td><td>manager</td><td>employee/admin 且金额 &lt; 1000</td><td><span class="tag green">是</span></td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑审批流', '真实系统：可调整 levels、设为默认流、启停；默认流唯一。')">编辑</button></td></tr>
+                <tr><td>员工中额-经理→财务</td><td>manager → finance</td><td>1000 ≤ 金额 &lt; 20000</td><td><span class="tag gray">否</span></td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑审批流', '真实系统可调整 levels 与启停。')">编辑</button></td></tr>
+                <tr><td>员工大额-经理→财务→老板</td><td>manager → finance → boss</td><td>金额 ≥ 20000</td><td><span class="tag gray">否</span></td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑审批流', '真实系统可调整 levels 与启停。')">编辑</button></td></tr>
+                <tr><td>经理小额-财务</td><td>finance</td><td>manager 且金额 &lt; 30000</td><td><span class="tag gray">否</span></td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑审批流', '真实系统可调整 levels 与启停。')">编辑</button></td></tr>
+                <tr><td>经理大额-财务→老板</td><td>finance → boss</td><td>manager 且金额 ≥ 30000</td><td><span class="tag gray">否</span></td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑审批流', '真实系统可调整 levels 与启停。')">编辑</button></td></tr>
+                <tr><td>财务小额-其他财务</td><td>finance_other</td><td>finance 且金额 &lt; 20000</td><td><span class="tag gray">否</span></td><td><span class="tag green">启用</span></td><td><button class="btn small plain" onclick="openModal('编辑审批流', '真实系统可调整 levels 与启停。')">编辑</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="modal-title">新建</h3><button class="close" onclick="closeModal()">×</button></div>
+    <div class="modal-note" id="modal-note"></div>
+    <div class="field"><label>名称</label><input placeholder="请输入名称"></div>
+    <div class="field"><label>说明</label><textarea placeholder="请输入说明"></textarea></div>
+    <div class="actions"><button class="btn plain" onclick="closeModal()">取消</button><button class="btn" onclick="closeModal(); toast('原型：表单提交（真实系统会校验并落库）')">保存</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const pageTitles = {
+    login: "登录", dashboard: "工作台", "expense-list": "我的报销", "expense-submit": "新建报销",
+    "expense-detail": "报销详情", "approval-center": "审批中心", trace: "AI 轨迹",
+    reports: "统计报表", settlement: "结算", "admin-users": "用户管理",
+    "admin-departments": "部门管理", "admin-rules": "规则管理", "admin-flows": "审批流管理"
+  };
+  const pageSubs = {
+    login: "OAuth2 表单登录 / 首登强制改密 / AI 数据授权",
+    dashboard: "待办、最近单据与 AI 授权入口",
+    "expense-list": "员工自己的报销单列表",
+    "expense-submit": "多明细表单与规则预检",
+    "expense-detail": "明细、发票、AI 结论、审批轨迹与结算",
+    "approval-center": "经理/财务/老板的待办与已办",
+    trace: "LangGraph 节点、耗时、token、引用与凭证",
+    reports: "总览 / 按月 / 按部门 / 按类别",
+    settlement: "财务登记 → 提交人确认领取",
+    "admin-users": "管理员：用户筛选、建号、角色/部门与密码重置",
+    "admin-departments": "管理员：部门 CRUD 与负责人",
+    "admin-rules": "管理员：金额类与检查类规则",
+    "admin-flows": "管理员：多级审批流与默认流"
+  };
+  function showPage(id) {
+    if (!pageTitles[id]) id = "dashboard";
+    document.querySelectorAll(".page").forEach(function (el) { el.classList.remove("active"); });
+    const page = document.getElementById("page-" + id);
+    if (page) page.classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(function (el) {
+      el.classList.toggle("active", el.getAttribute("data-page") === id);
+    });
+    document.getElementById("page-title").textContent = pageTitles[id];
+    document.getElementById("page-sub").textContent = pageSubs[id] || "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll(".nav-item").forEach(function (el) {
+    el.addEventListener("click", function () { showPage(el.getAttribute("data-page")); });
+  });
+  function toast(text) {
+    const box = document.getElementById("toast");
+    box.textContent = text;
+    box.classList.add("show");
+    window.setTimeout(function () { box.classList.remove("show"); }, 2600);
+  }
+  function openModal(title, note) {
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-note").textContent = note || "静态原型：真实系统会进行表单校验、权限检查与落库。";
+    document.getElementById("modal").classList.add("open");
+  }
+  function closeModal() { document.getElementById("modal").classList.remove("open"); }
+  function filterUsers() {
+    const keyword = document.getElementById("user-keyword").value.trim().toLowerCase();
+    const role = document.getElementById("user-role").value;
+    document.querySelectorAll("#user-table tbody tr").forEach(function (row) {
+      const matchesKeyword = !keyword || (row.getAttribute("data-key") || "").toLowerCase().includes(keyword);
+      const matchesRole = !role || row.getAttribute("data-role") === role;
+      row.style.display = matchesKeyword && matchesRole ? "" : "none";
+    });
+  }
+  function filterExpenses() {
+    const keyword = document.getElementById("expense-keyword").value.trim().toLowerCase();
+    const status = document.getElementById("expense-status").value;
+    document.querySelectorAll("#expense-table tbody tr").forEach(function (row) {
+      const matchesKeyword = !keyword || row.textContent.toLowerCase().includes(keyword);
+      const matchesStatus = !status || row.getAttribute("data-status") === status;
+      row.style.display = matchesKeyword && matchesStatus ? "" : "none";
+    });
+  }
+  function showApprovalTab(tab, button) {
+    document.querySelectorAll(".tab").forEach(function (el) { el.classList.remove("active"); });
+    button.classList.add("active");
+    document.getElementById("approval-todo").style.display = tab === "todo" ? "" : "none";
+    document.getElementById("approval-done").style.display = tab === "done" ? "" : "none";
+  }
+  const initial = new URLSearchParams(window.location.search).get("page") || "dashboard";
+  showPage(initial);
+</script>
+</body>
+</html>

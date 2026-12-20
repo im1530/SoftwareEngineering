@@ -23,3 +23,9 @@
   - 团队：智审报销（3123004502-叶彦均，一人团队）
   - 文档：[team-project-1/README.md](team-project-1/README.md)
   - 最终项目：[expense-audit-system](https://github.com/im1530/expense-audit-system)
+
+- [第二次团队作业：原型设计+概要设计](team-project-2/)
+  - 团队：智审报销（3123004502-叶彦均，一人团队）
+  - 文档：[team-project-2/README.md](team-project-2/README.md)
+  - 系统设计/数据库设计 PDF：`team-project-2/智审报销_系统设计说明书.pdf`、`team-project-2/智审报销_数据库设计说明书.pdf`
+  - 原型：[team-project-2/prototype/index.html](team-project-2/prototype/index.html)
