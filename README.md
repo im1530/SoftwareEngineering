@@ -13,3 +13,8 @@
   - 代码入口：`arithmetic/main.py`
   - 设计/性能/测试/PSP 报告：[arithmetic/docs/blog.md](arithmetic/docs/blog.md)
   - 运行方式：`python main.py -n 10 -r 10` 或 `python main.py -e Exercises.txt -a Answers.txt`
+
+- [第四次作业：构建能说会做的报销核查智能体](expense-agent/)
+  - 代码入口：`expense-agent/main.py`
+  - Agent 说明文档/博客：[expense-agent/docs/blog.md](expense-agent/docs/blog.md)
+  - 运行方式：`python main.py` 或 `python main.py -q "帮我核查 21 号报销单"`
