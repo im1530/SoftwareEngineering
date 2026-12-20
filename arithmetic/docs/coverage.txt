@@ -1,0 +1,13 @@
+﻿Name                               Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------
+arithmetic_app\__init__.py             0      0      0      0   100%
+arithmetic_app\errors.py               5      0      0      0   100%
+arithmetic_app\expression.py          49      0     18      0   100%
+arithmetic_app\file_io.py             30      0      0      0   100%
+arithmetic_app\fraction_utils.py      37      0     12      0   100%
+arithmetic_app\generator.py           60      0     30      0   100%
+arithmetic_app\grader.py              41      0     14      0   100%
+arithmetic_app\parser.py             119      0     38      0   100%
+main.py                               60      0     16      0   100%
+------------------------------------------------------------------------------
+TOTAL                                401      0    128      0   100%
