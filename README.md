@@ -8,3 +8,8 @@
   - 代码入口：`3123004502/main.py`
   - 设计/性能/测试/异常处理报告：[3123004502/docs/blog.md](3123004502/docs/blog.md)
   - 运行方式：`python main.py <原文文件> <抄袭版论文文件> <答案文件>`
+
+- [第三次作业：四则运算题目生成器](arithmetic/)
+  - 代码入口：`arithmetic/main.py`
+  - 设计/性能/测试/PSP 报告：[arithmetic/docs/blog.md](arithmetic/docs/blog.md)
+  - 运行方式：`python main.py -n 10 -r 10` 或 `python main.py -e Exercises.txt -a Answers.txt`
