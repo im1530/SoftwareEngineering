@@ -18,3 +18,8 @@
   - 代码入口：`expense-agent/main.py`
   - Agent 说明文档/博客：[expense-agent/docs/blog.md](expense-agent/docs/blog.md)
   - 运行方式：`python main.py` 或 `python main.py -q "帮我核查 21 号报销单"`
+
+- [团队项目第一次作业：团队展示、选题报告与需求分析](team-project-1/)
+  - 团队：智审报销（3123004502-叶彦均，一人团队）
+  - 文档：[team-project-1/README.md](team-project-1/README.md)
+  - 最终项目：[expense-audit-system](https://github.com/im1530/expense-audit-system)
