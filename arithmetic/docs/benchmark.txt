@@ -1,0 +1,8 @@
+﻿generation (range=10, seed=2026)
+n=100 unique=100 time=0.0030s
+n=1000 unique=1000 time=0.0271s
+n=10000 unique=10000 time=0.2429s
+
+dedupe 10,000 canonical keys
+list linear: 0.3987s unique=10000
+set:         0.0007s unique=10000

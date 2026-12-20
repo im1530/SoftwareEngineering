@@ -1,0 +1,13 @@
+cProfile top functions by self time
+questions: 10,000
+
+random.py:242:_randbelow_with_getrandbits: 0.119649s
+generator.py:28:build_random_expression: 0.105843s
+random.py:291:randrange: 0.100542s
+<string>:2:__init__: 0.061526s
+generator.py:15:random_operand: 0.061302s
+fractions.py:186:__new__: 0.053874s
+expression.py:54:canonical_key: 0.051652s
+random.py:332:randint: 0.042241s
+~:0:<built-in method _operator.index>: 0.037822s
+~:0:<method 'getrandbits' of '_random.Random' objects>: 0.031731s
