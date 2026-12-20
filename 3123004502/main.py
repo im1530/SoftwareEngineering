@@ -32,8 +32,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     except OSError as exc:
         print(f"错误：{exc}", file=sys.stderr)
         return 1
+    except Exception as exc:  # pylint: disable=broad-exception-caught
+        print(f"错误：{exc}", file=sys.stderr)
+        return 1
     return 0
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover
     sys.exit(main())
