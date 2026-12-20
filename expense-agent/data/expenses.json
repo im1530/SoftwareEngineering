@@ -1,0 +1,258 @@
+{
+  "expenses": [
+    {
+      "id": 20,
+      "expense_no": "EXP2026102817494837D05F",
+      "title": "审批轨迹测试-深圳出差报销",
+      "user_id": 1,
+      "user_name": "张三",
+      "department": "研发部",
+      "total_amount": "500.00",
+      "status": "approved",
+      "description": "测试审批轨迹专用单据",
+      "submitted_at": "2026-10-28 17:55:40",
+      "items": [
+        {
+          "id": 21,
+          "category": "高铁/动车票",
+          "category_code": "TRAVEL_RAILWAY",
+          "expense_type": "transportation",
+          "description": "广州南-深圳北高铁二等座",
+          "amount": "300.00",
+          "expense_date": "2026-10-27",
+          "invoice_no": null,
+          "invoice_amount": null
+        },
+        {
+          "id": 22,
+          "category": "市内打车费",
+          "category_code": "TRANS_TAXI",
+          "expense_type": "transportation",
+          "description": "深圳北站到酒店打车费",
+          "amount": "200.00",
+          "expense_date": "2026-10-27",
+          "invoice_no": null,
+          "invoice_amount": null
+        }
+      ],
+      "rule_hits": [],
+      "approvals": [
+        {
+          "level": 1,
+          "status": "approved",
+          "approver": "李经理",
+          "comment": "票据合规，经理审核通过",
+          "acted_at": "2026-10-28 18:19:28"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "expense_no": "EXP2026102915273515EB9B",
+      "title": "9月广州出差差旅费报销",
+      "user_id": 1,
+      "user_name": "张三",
+      "department": "研发部",
+      "total_amount": "2140.50",
+      "status": "pending",
+      "description": "赴广州参加行业会议产生的差旅费用",
+      "submitted_at": "2026-10-29 15:29:18",
+      "items": [
+        {
+          "id": 23,
+          "category": "高铁/动车票",
+          "category_code": "TRAVEL_RAILWAY",
+          "expense_type": "transportation",
+          "description": "深圳北-广州南往返高铁二等座",
+          "amount": "860.50",
+          "expense_date": "2026-09-15",
+          "invoice_no": null,
+          "invoice_amount": null
+        },
+        {
+          "id": 24,
+          "category": "商务酒店",
+          "category_code": "HOTEL_BUSINESS",
+          "expense_type": "accommodation",
+          "description": "广州天河区商务酒店住宿2晚",
+          "amount": "1280.00",
+          "expense_date": "2026-09-15",
+          "invoice_no": null,
+          "invoice_amount": null
+        }
+      ],
+      "rule_hits": [
+        {
+          "code": "check_invoice_missing",
+          "name": "发票缺失提醒",
+          "severity": "warn",
+          "message": "明细未上传发票且未填写无票说明",
+          "evidence": "高铁票 860.50、住宿费 1280.00 均未填写发票号"
+        }
+      ],
+      "approvals": [
+        {
+          "level": 1,
+          "status": "rejected",
+          "approver": "李经理",
+          "comment": "票据不齐全，请补充后重新提交",
+          "acted_at": "2026-10-29 15:28:48"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "expense_no": "EXP202610292038477A6432",
+      "title": "明细功能测试单",
+      "user_id": 1,
+      "user_name": "张三",
+      "department": "研发部",
+      "total_amount": "100.00",
+      "status": "draft",
+      "description": "用于测试明细增删改功能",
+      "submitted_at": null,
+      "items": [
+        {
+          "id": 25,
+          "category": "高铁/动车票",
+          "category_code": "TRAVEL_RAILWAY",
+          "expense_type": "transportation",
+          "description": "初始明细-高铁票",
+          "amount": "100.00",
+          "expense_date": "2026-10-29",
+          "invoice_no": null,
+          "invoice_amount": null
+        }
+      ],
+      "rule_hits": [
+        {
+          "code": "check_duplicate",
+          "name": "重复报销提醒",
+          "severity": "warn",
+          "message": "同提交人、同日期、同类别、同金额在 60 天内重复出现",
+          "evidence": "与单据 23 的高铁票 100.00（2026-10-29）重复"
+        }
+      ],
+      "approvals": []
+    },
+    {
+      "id": 23,
+      "expense_no": "EXP20261029204506F531DC",
+      "title": "明细功能测试单",
+      "user_id": 1,
+      "user_name": "张三",
+      "department": "研发部",
+      "total_amount": "600.00",
+      "status": "draft",
+      "description": "用于测试明细增删改功能",
+      "submitted_at": null,
+      "items": [
+        {
+          "id": 26,
+          "category": "高铁/动车票",
+          "category_code": "TRAVEL_RAILWAY",
+          "expense_type": "transportation",
+          "description": "初始明细-高铁票",
+          "amount": "100.00",
+          "expense_date": "2026-10-29",
+          "invoice_no": null,
+          "invoice_amount": null
+        },
+        {
+          "id": 29,
+          "category": "商务酒店",
+          "category_code": "HOTEL_BUSINESS",
+          "expense_type": "accommodation",
+          "description": "新增测试-宾馆",
+          "amount": "500.00",
+          "expense_date": "2026-10-29",
+          "invoice_no": null,
+          "invoice_amount": null
+        }
+      ],
+      "rule_hits": [
+        {
+          "code": "check_duplicate",
+          "name": "重复报销提醒",
+          "severity": "warn",
+          "message": "同提交人、同日期、同类别、同金额在 60 天内重复出现",
+          "evidence": "与单据 22 的高铁票 100.00（2026-10-29）重复"
+        }
+      ],
+      "approvals": []
+    },
+    {
+      "id": 24,
+      "expense_no": "EXP202611021735025CEB95",
+      "title": "10月差旅费用报销",
+      "user_id": 7,
+      "user_name": "赵总",
+      "department": "总经办",
+      "total_amount": "1225.50",
+      "status": "draft",
+      "description": "广州出差交通、住宿费用报销",
+      "submitted_at": null,
+      "items": [
+        {
+          "id": 30,
+          "category": "长途汽车票",
+          "category_code": "TRAVEL_BUS",
+          "expense_type": "transportation",
+          "description": "广州往返长途汽车票",
+          "amount": "326.50",
+          "expense_date": "2026-10-25",
+          "invoice_no": "FP20261025001",
+          "invoice_amount": "326.50"
+        },
+        {
+          "id": 31,
+          "category": "商务酒店",
+          "category_code": "HOTEL_BUSINESS",
+          "expense_type": "accommodation",
+          "description": "酒店住宿2晚",
+          "amount": "899.00",
+          "expense_date": "2026-10-26",
+          "invoice_no": "FP20261026007",
+          "invoice_amount": "899.00"
+        }
+      ],
+      "rule_hits": [],
+      "approvals": []
+    },
+    {
+      "id": 25,
+      "expense_no": "EXP20261108120000A1B2",
+      "title": "客户招待餐报销",
+      "user_id": 1,
+      "user_name": "张三",
+      "department": "研发部",
+      "total_amount": "1200.00",
+      "status": "pending",
+      "description": "客户业务招待餐，附电子发票",
+      "submitted_at": "2026-11-08 12:00:00",
+      "items": [
+        {
+          "id": 32,
+          "category": "业务招待餐",
+          "category_code": "MEAL_ENTERTAIN",
+          "expense_type": "meal",
+          "description": "客户业务招待餐",
+          "amount": "1200.00",
+          "expense_date": "2026-11-08",
+          "invoice_no": "FP20261108001",
+          "invoice_amount": "34.50"
+        }
+      ],
+      "rule_hits": [
+        {
+          "code": "check_invoice_amount",
+          "name": "票面金额不一致",
+          "severity": "high",
+          "message": "票面金额低于明细报销金额",
+          "evidence": "发票金额 34.50 低于明细金额 1200.00"
+        }
+      ],
+      "approvals": []
+    }
+  ]
+}
