@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.egg-info/
+
+# 本地样例（可能含版权文本，不提交）
+sample/
+测试文本/
+*.zip
+
+# IDE
+.idea/
+.vscode/
