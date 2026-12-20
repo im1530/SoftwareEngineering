@@ -172,10 +172,12 @@ def _class_box(
     fields: str,
     *,
     fontproperties: FontProperties,
+    width: float = 0.24,
+    height: float = 0.17,
+    name_size: float = 12,
+    field_size: float = 8.3,
 ) -> None:
     """画一个类框，类名加粗、字段小字。"""
-    width = 0.24
-    height = 0.17
     axis.add_patch(
         FancyBboxPatch(
             (x, y),
@@ -194,7 +196,7 @@ def _class_box(
         name,
         ha="center",
         va="top",
-        fontsize=12,
+        fontsize=name_size,
         fontweight="bold",
         color="#0E2A47",
         fontproperties=fontproperties,
@@ -206,7 +208,7 @@ def _class_box(
         fields,
         ha="left",
         va="top",
-        fontsize=8.3,
+        fontsize=field_size,
         color="#1D3C55",
         fontproperties=fontproperties,
         linespacing=1.45,
@@ -264,34 +266,56 @@ def make_class_diagram() -> None:
         y=0.97,
     )
 
-    _class_box(axis, 0.05, 0.79, "Department", "id\nname\nmanager_id", fontproperties=font)
-    _class_box(axis, 0.37, 0.79, "User", "id\nusername\nfull_name\nrole\ndepartment_id", fontproperties=font)
-    _class_box(axis, 0.05, 0.55, "ExpenseItem", "id\nexpense_id\ncategory_id\namount\ninvoice_no", fontproperties=font)
-    _class_box(axis, 0.37, 0.55, "Expense", "id\nexpense_no\nuser_id\ntitle\ntotal_amount\nstatus", fontproperties=font)
-    _class_box(axis, 0.69, 0.55, "Approval", "id\nexpense_id\napprover_id\nlevel\nstatus", fontproperties=font)
-    _class_box(axis, 0.05, 0.31, "Category", "id\nname\ncode\nmax_amount\nexpense_type", fontproperties=font)
-    _class_box(axis, 0.37, 0.31, "RuleHit", "id\nexpense_id\nrule_id\nseverity\nmessage", fontproperties=font)
-    _class_box(axis, 0.69, 0.31, "Rule", "id\nname\nrule_type\naction\nseverity", fontproperties=font)
-    _class_box(axis, 0.05, 0.07, "AiReview", "id\nexpense_id\nmodel\nrisk_level\ndecision\nis_fallback", fontproperties=font)
-    _class_box(axis, 0.37, 0.07, "AgentInvestigation", "id\nexpense_id\nstatus\nquestion\nreport", fontproperties=font)
+    _class_box(
+        axis, 0.06, 0.80, "Department", "id\nname\nmanager_id",
+        fontproperties=font, width=0.20, height=0.14, name_size=11, field_size=8,
+    )
+    _class_box(
+        axis, 0.38, 0.80, "User", "id\nusername\nfull_name\nrole\ndepartment_id",
+        fontproperties=font, width=0.24, height=0.14, name_size=11, field_size=8,
+    )
+    _class_box(
+        axis, 0.37, 0.54, "Expense", "id\nexpense_no\nuser_id\ntitle\ntotal_amount\nstatus",
+        fontproperties=font, width=0.26, height=0.15, name_size=13, field_size=8.5,
+    )
+    child_boxes = [
+        (0.02, "ExpenseItem", "id\nexpense_id\ncategory_id\namount\ninvoice_no"),
+        (0.22, "Approval", "id\nexpense_id\napprover_id\nlevel\nstatus"),
+        (0.42, "RuleHit", "id\nexpense_id\nrule_id\nseverity\nmessage"),
+        (0.62, "AiReview", "id\nexpense_id\nrisk_level\ndecision\nis_fallback"),
+        (0.82, "AgentInvestigation", "id\nexpense_id\nstatus\nquestion\nreport"),
+    ]
+    for x, name, fields in child_boxes:
+        _class_box(
+            axis, x, 0.28, name, fields,
+            fontproperties=font, width=0.16, height=0.16, name_size=10, field_size=7.2,
+        )
+    _class_box(
+        axis, 0.02, 0.04, "Category", "id\nname\ncode\nmax_amount\nexpense_type",
+        fontproperties=font, width=0.16, height=0.15, name_size=10, field_size=7.2,
+    )
+    _class_box(
+        axis, 0.42, 0.04, "Rule", "id\nname\nrule_type\naction\nseverity",
+        fontproperties=font, width=0.16, height=0.15, name_size=10, field_size=7.2,
+    )
 
-    _relation(axis, (0.29, 0.875), (0.37, 0.875), "1..*")
-    _relation(axis, (0.49, 0.79), (0.49, 0.72), "1..*")
-    _relation(axis, (0.37, 0.635), (0.29, 0.635), "1..*")
-    _relation(axis, (0.61, 0.635), (0.69, 0.635), "1..*")
-    _relation(axis, (0.17, 0.55), (0.17, 0.48), "1..*")
-    _relation(axis, (0.43, 0.55), (0.43, 0.48), "1..*")
-    _relation(axis, (0.69, 0.395), (0.61, 0.395), "1..*")
-    _relation(axis, (0.43, 0.55), (0.17, 0.24), "1..*", connectionstyle="arc3,rad=0.10")
-    _relation(axis, (0.49, 0.55), (0.43, 0.24), "1..*", connectionstyle="arc3,rad=0.08")
+    _relation(axis, (0.26, 0.87), (0.38, 0.87), "1..*")
+    _relation(axis, (0.50, 0.80), (0.50, 0.69), "1..*")
+    _relation(axis, (0.40, 0.54), (0.10, 0.44))
+    _relation(axis, (0.44, 0.54), (0.30, 0.44))
+    _relation(axis, (0.50, 0.54), (0.50, 0.44))
+    _relation(axis, (0.56, 0.54), (0.70, 0.44))
+    _relation(axis, (0.60, 0.54), (0.90, 0.44))
+    _relation(axis, (0.10, 0.19), (0.10, 0.28), "1..*")
+    _relation(axis, (0.50, 0.19), (0.50, 0.28), "1..*")
 
     figure.text(
         0.5,
         0.015,
-        "注：完整模型还包含 ApprovalFlow、Attachment、WorkflowRun/Step、PolicyClause 等；"
-        "这里只画核心领域对象。",
+        "注：Expense 是聚合根，明细/审批/规则命中/AI 预审/Agent 核查都围绕单据展开；"
+        "完整模型还含 ApprovalFlow、Attachment、WorkflowRun/Step、PolicyClause。",
         ha="center",
-        fontsize=11,
+        fontsize=10.5,
         color="#4A6477",
         fontproperties=font,
     )
