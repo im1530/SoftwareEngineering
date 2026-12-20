@@ -29,3 +29,9 @@
   - 文档：[team-project-2/README.md](team-project-2/README.md)
   - 系统设计/数据库设计 PDF：`team-project-2/智审报销_系统设计说明书.pdf`、`team-project-2/智审报销_数据库设计说明书.pdf`
   - 原型：[team-project-2/prototype/index.html](team-project-2/prototype/index.html)
+
+- [第三次团队作业：Alpha 冲刺计划与总结](team-project-3/)
+  - 团队：智审报销（叶彦均-3123004502，一人团队）
+  - 冲刺计划：[team-project-3/sprint-plan.md](team-project-3/sprint-plan.md)
+  - 冲刺总结：[team-project-3/README.md](team-project-3/README.md)
+  - 冲刺版本：[v1.0.0](https://github.com/im1530/expense-audit-system/releases/tag/v1.0.0)
