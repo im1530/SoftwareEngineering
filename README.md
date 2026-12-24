@@ -41,3 +41,9 @@
   - Beta 总结：[team-project-4/README.md](team-project-4/README.md)
   - Beta 版本：[v1.1.0](https://github.com/im1530/expense-audit-system/releases/tag/v1.1.0)
   - 新增审核证据包：[docs/EVIDENCE_PACK.md](https://github.com/im1530/expense-audit-system/blob/master/docs/EVIDENCE_PACK.md)
+
+- [2026秋软工实践团队总结：把不确定做成确定](team-project-5/)
+  - 团队：智审报销（叶彦均-3123004502，一人团队）
+  - 学期总结：[team-project-5/README.md](team-project-5/README.md)
+  - 自定义封面：[team-project-5/assets/cover.png](team-project-5/assets/cover.png)
+  - 最终项目：[expense-audit-system](https://github.com/im1530/expense-audit-system)
